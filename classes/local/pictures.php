@@ -142,8 +142,10 @@ final class pictures {
             $anchors = [];
             foreach ($phrases as $phrase) {
                 $anchor = (string)($phrase->anchor ?? '');
-                if (empty($phrase->distractor) && trim($anchor) !== '' && \core_text::strlen($anchor) <= 120
-                        && !preg_match('/[\x00-\x1f\x7f]/', $anchor) && !in_array($anchor, $anchors, true)) {
+                if (
+                    empty($phrase->distractor) && trim($anchor) !== '' && \core_text::strlen($anchor) <= 120
+                    && !preg_match('/[\x00-\x1f\x7f]/', $anchor) && !in_array($anchor, $anchors, true)
+                ) {
                     $anchors[] = $anchor;
                 }
             }
@@ -184,9 +186,11 @@ final class pictures {
             'userid' => $userid, 'kind' => 'image', 'itemid' => $scene->id, 'state' => 'pending']);
         if ($prior && !$discard) {
             $stored = json_decode((string)$prior->body, true);
-            if (is_array($stored) && ($stored['prompt'] ?? null) === $body['prompt']
-                    && ($stored['style'] ?? null) === $body['style']
-                    && ($stored['maxCredits'] ?? null) === $body['maxCredits']) {
+            if (
+                is_array($stored) && ($stored['prompt'] ?? null) === $body['prompt']
+                && ($stored['style'] ?? null) === $body['style']
+                && ($stored['maxCredits'] ?? null) === $body['maxCredits']
+            ) {
                 // A capability-cache refresh must not change the body of "Check again".
                 $body = $stored;
             }
@@ -235,6 +239,7 @@ final class pictures {
                 image_positions::apply($scene, $sent['anchors'], (string)($headers['x-anchor-positions'] ?? ''));
             } catch (\Throwable $e) {
                 // Optional placement cannot turn a saved, paid picture into a failed request.
+                unset($e);
             }
         }
         [$url] = manager::get_scene_image($context, (int)$scene->id);

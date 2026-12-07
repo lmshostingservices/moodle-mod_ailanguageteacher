@@ -21,6 +21,7 @@
  * @copyright 2026 LMS Hosting Services
  * @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_ailanguageteacher;
 
 use mod_ailanguageteacher\local\ai\lmslabs as text_provider;
@@ -30,6 +31,7 @@ use mod_ailanguageteacher\local\remote;
 use mod_ailanguageteacher\local\speech\lmslabs as speech_provider;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(remote::class)]
 /**
  * Mocked LMS Labs request and response contracts: no provider call is made and no credits are charged.
  *
@@ -38,7 +40,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\remote
  */
-#[CoversClass(remote::class)]
 final class approved_routes_test extends \advanced_testcase {
     /**
      * Resets the fakes.

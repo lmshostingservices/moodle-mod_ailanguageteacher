@@ -22,6 +22,7 @@ use mod_ailanguageteacher\local\pictures;
 use mod_ailanguageteacher\local\remote;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(pictures::class)]
 /**
  * LMS Labs AI pictures (contract of 13 Oct 2026, 2 credits per picture). Mocked: nothing is charged.
  *
@@ -31,7 +32,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\pictures
  */
-#[CoversClass(pictures::class)]
 final class pictures_test extends \advanced_testcase {
     /** @var array Picture requests sent. */
     protected $sent = [];

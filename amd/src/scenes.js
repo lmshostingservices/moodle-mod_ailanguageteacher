@@ -175,6 +175,7 @@ export const init = async(selector) => {
     const confirm = (question) => new Promise((resolve) => {
         Notification.saveCancel(S.confirm_title, question, S.confirm_create, () => resolve(true), () => resolve(false));
     });
+    // eslint-disable-next-line complexity
     all.addEventListener('click', async() => {
         const ids = all.dataset.phrases.split(',').map((v) => parseInt(v, 10)).filter((v) => v > 0);
         const voice = root.querySelector('[data-region="voice"]').value;

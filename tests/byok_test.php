@@ -23,6 +23,9 @@ use mod_ailanguageteacher\local\pictures;
 use mod_ailanguageteacher\local\remote;
 use mod_ailanguageteacher\local\unlock;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(byok::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(engine::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(remote::class)]
 /**
  * Bring your own AI: scenes, pictures and voices made on the site's own AI, with the service's checks, at no charge.
  *
@@ -34,9 +37,6 @@ use mod_ailanguageteacher\local\unlock;
  * @covers     \mod_ailanguageteacher\local\byok\engine
  * @covers     \mod_ailanguageteacher\local\remote
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(byok::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(engine::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(remote::class)]
 final class byok_test extends \advanced_testcase {
     /** @var array Requests the mocked providers received: [url, body]. */
     private array $requests = [];

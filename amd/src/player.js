@@ -163,6 +163,7 @@ class Player {
      *
      * @param {string} mode study|practice|test
      */
+    // eslint-disable-next-line complexity
     async showIntro(mode) {
         Sound.play('select');
         const c = this.config;
@@ -1482,18 +1483,22 @@ class Player {
      * @param {boolean} revisit opened again from a finished slot (or Study): can be closed freely
      * @returns {Promise} resolves when the card closes
      */
+    // eslint-disable-next-line complexity
     async openLesson(slide, slot, chip, detail, revisit) {
         this.closeLesson(true);
         if (!detail) {
-            return;
+            return undefined;
         }
         const c = this.config;
         const practice = this.mode === 'practice';
         const color = slot.color || detail.color || '#6366F1';
         const successes = Math.min(detail.successes || 0, c.repetitions);
         const speaking = practice ? !!c.speaking : c.speakmode !== 'self' || Speech.canRecord();
-        const goal = practice ? (c.repetitions > 1 ? fmt(S.goal_times, {score: c.passscore, times: c.repetitions})
-            : fmt(S.goal_once, c.passscore)) : '';
+        let goal = '';
+        if (practice) {
+            goal = c.repetitions > 1 ? fmt(S.goal_times, {score: c.passscore, times: c.repetitions})
+                : fmt(S.goal_once, c.passscore);
+        }
         const node = await render('phrase_card', {
             number: slot.number, color, ink: readable(color),
             eyebrow: fmt(S.phraseof, {current: slot.number, total: slide.slots.size + (slide.fixed || []).length}),
@@ -1544,6 +1549,7 @@ class Player {
                 if (id === playid) {
                     heard();
                 }
+                return;
             });
         };
         q('listen').addEventListener('click', () => play('normal'));
@@ -1674,6 +1680,7 @@ class Player {
      *
      * @param {object} lesson
      */
+    // eslint-disable-next-line complexity
     async speakTurn(lesson) {
         const node = lesson.node;
         const mic = node.querySelector('[data-action="speak"]');
@@ -1793,6 +1800,7 @@ class Player {
      * @param {object} res assess_speech result
      * @param {HTMLElement} host
      */
+    // eslint-disable-next-line complexity
     async showResult(lesson, res, host) {
         const c = this.config;
         const pass = res.passscore;
@@ -1898,7 +1906,7 @@ class Player {
             slot.pinEl.classList.add('is-focus');
             slot.zone.classList.add('is-playing');
             await this.listen(slot.pin, 'normal');
-            await new Promise((r) => window.setTimeout(r, 700));
+            await new Promise((resolve) => window.setTimeout(resolve, 700));
             slot.pinEl.classList.remove('is-focus');
             slot.zone.classList.remove('is-playing');
         }
@@ -2151,6 +2159,7 @@ class Player {
         const status = node.querySelector('[data-region="status"]');
         const label = node.querySelector('[data-region="miclabel"]');
         item.tries = item.tries || 0;
+        // eslint-disable-next-line complexity
         mic.addEventListener('click', async() => {
             if (slide.speaking) {
                 if (slide.signal && slide.signal.stop) {
@@ -2404,13 +2413,13 @@ class Player {
     /**
      * Shows an error. Moodle shows it outside the player, so full screen is left first or it would be hidden.
      *
-     * @param {Error} err
+     * @param {Error} exception
      */
-    error(err) {
+    error(exception) {
         if (this.isFull()) {
-            this.leaveFullscreen().then(() => Notification.exception(err));
+            this.leaveFullscreen().then(() => Notification.exception(exception)).catch(Notification.exception);
         } else {
-            Notification.exception(err);
+            Notification.exception(exception);
         }
     }
 
@@ -2555,6 +2564,7 @@ class Player {
      *
      * @param {object} summary
      */
+    // eslint-disable-next-line complexity
     async showSummary(summary) {
         const c = this.config;
         const pct = summary.percent;

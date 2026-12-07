@@ -22,6 +22,7 @@ use mod_ailanguageteacher\local\operation;
 use mod_ailanguageteacher\local\remote;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(audio::class)]
 /**
  * Free voice remakes (LMS Labs, 9 Oct 2026): clipRef and maxCredits, the free price check, refused price rises, and
  * requests made before the upgrade asked about again exactly as they were sent. Mocked: nothing is charged.
@@ -32,7 +33,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\audio
  */
-#[CoversClass(audio::class)]
 final class remakes_test extends \advanced_testcase {
     /** @var array Requests sent. */
     protected $sent = [];

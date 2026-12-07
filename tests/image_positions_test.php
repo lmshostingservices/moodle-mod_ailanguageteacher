@@ -23,6 +23,7 @@ use mod_ailanguageteacher\local\pictures;
 use mod_ailanguageteacher\local\remote;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(image_positions::class)]
 /**
  * Label positions returned with an LMS Labs picture (mocked: nothing is charged).
  *
@@ -32,7 +33,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\image_positions
  */
-#[CoversClass(image_positions::class)]
 final class image_positions_test extends \advanced_testcase {
     /** @var array Picture requests sent. */
     protected $sent = [];

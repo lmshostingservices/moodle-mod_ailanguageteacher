@@ -25,6 +25,7 @@ use core_privacy\tests\provider_testcase;
 use mod_ailanguageteacher\local\learning;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(provider::class)]
 /**
  * Privacy provider tests.
  *
@@ -34,7 +35,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\privacy\provider
  */
-#[CoversClass(provider::class)]
 final class provider_test extends provider_testcase {
     /** @var \context_module */
     protected $context;

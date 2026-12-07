@@ -19,6 +19,7 @@ namespace mod_ailanguageteacher;
 use mod_ailanguageteacher\local\learning;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(learning::class)]
 /**
  * Tests for the traffic-light progress bars.
  *
@@ -28,7 +29,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\learning
  */
-#[CoversClass(learning::class)]
 final class bars_test extends \advanced_testcase {
     /**
      * Red below the amber number, amber from it, green from the green number; bad bands are made safe.

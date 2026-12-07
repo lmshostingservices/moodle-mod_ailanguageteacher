@@ -20,6 +20,7 @@ use mod_ailanguageteacher\local\lesson;
 use mod_ailanguageteacher\local\manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(lesson::class)]
 /**
  * Tests for lesson drafts: prompt, parsing and import.
  *
@@ -29,7 +30,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\lesson
  */
-#[CoversClass(lesson::class)]
 final class lesson_test extends \advanced_testcase {
     /**
      * The prompt includes the teacher's choices.

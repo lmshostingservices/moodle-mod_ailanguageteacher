@@ -23,6 +23,8 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/mod/ailanguageteacher/db/upgrade.php');
 
+#[CoversFunction('mod_ailanguageteacher_upgrade_operation_table')]
+#[CoversFunction('mod_ailanguageteacher_upgrade_move_110_requests')]
 /**
  * Regression tests for sites that came from 1.1.0 ("Error reading from database" on "Create these scenes").
  *
@@ -37,8 +39,6 @@ require_once($CFG->dirroot . '/mod/ailanguageteacher/db/upgrade.php');
  * @covers     ::mod_ailanguageteacher_upgrade_operation_table
  * @covers     ::mod_ailanguageteacher_upgrade_move_110_requests
  */
-#[CoversFunction('mod_ailanguageteacher_upgrade_operation_table')]
-#[CoversFunction('mod_ailanguageteacher_upgrade_move_110_requests')]
 final class upgrade_test extends \advanced_testcase {
     /**
      * The 1.1.0 request table, as 1.1.0 installed it.
@@ -127,7 +127,9 @@ final class upgrade_test extends \advanced_testcase {
         mod_ailanguageteacher_upgrade_move_110_requests();
 
         $this->assertFalse($dbman->table_exists($old));
-        $ops = $DB->get_records('ailanguageteacher_operation', ['ailanguageteacherid' => $instance->id], '', 'idemkey, *');
+        // Keyed by idemkey in PHP: MySQL and MariaDB reject "idemkey, *" in a select list.
+        $records = $DB->get_records('ailanguageteacher_operation', ['ailanguageteacherid' => $instance->id]);
+        $ops = array_column($records, null, 'idemkey');
         $this->assertEqualsCanonicalizing(['k-done', 'k-unsure', 'k-draft'], array_keys($ops));
         $hash = fn($phrase) => hash('sha256', json_encode(['text' => $phrase->text, 'locale' => 'es-ES',
             'speed' => 'normal', 'voice' => $voice], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));

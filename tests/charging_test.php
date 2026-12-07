@@ -23,6 +23,9 @@ use mod_ailanguageteacher\local\operation;
 use mod_ailanguageteacher\local\remote;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(operation::class)]
+#[CoversClass(import_lesson::class)]
+#[CoversClass(generate_lesson::class)]
 /**
  * Charging and recovery: every scene costs 5 credits whichever way it is made, nothing is charged twice, and a refused
  * or abandoned request never leaves the teacher stuck.
@@ -34,9 +37,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers     \mod_ailanguageteacher\external\import_lesson
  * @covers     \mod_ailanguageteacher\external\generate_lesson
  */
-#[CoversClass(operation::class)]
-#[CoversClass(import_lesson::class)]
-#[CoversClass(generate_lesson::class)]
 final class charging_test extends \advanced_testcase {
     /** @var array answers the fake LMS Labs gives, in order */
     protected $answers = [];

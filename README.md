@@ -1,5 +1,11 @@
 # AI Language Teacher (mod_ailanguageteacher)
 
+## Summary
+
+A Moodle activity that teaches everyday spoken phrases on pictures of real-life moments, with study, speaking practice and a graded test.
+
+## Description
+
 AI Language Teacher is a Moodle activity that teaches everyday spoken phrases through pictures of real-life moments, such as greeting a visitor or buying a train ticket. Each phrase sits on the part of the picture where it would be said. Learners work through three stages:
 
 1. **Study**: hear each phrase on the picture, see what it means in their own language, read when to use it, and try saying it.

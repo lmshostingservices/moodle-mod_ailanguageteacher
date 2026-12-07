@@ -19,6 +19,12 @@ namespace mod_ailanguageteacher\external;
 use core_external\external_api;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(start_attempt::class)]
+#[CoversClass(save_scene::class)]
+#[CoversClass(import_lesson::class)]
+#[CoversClass(get_audio::class)]
+#[CoversClass(assess_speech::class)]
+#[CoversClass(generate_lesson::class)]
 /**
  * Web service permission and behaviour tests.
  *
@@ -33,12 +39,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers     \mod_ailanguageteacher\external\assess_speech
  * @covers     \mod_ailanguageteacher\external\generate_lesson
  */
-#[CoversClass(start_attempt::class)]
-#[CoversClass(save_scene::class)]
-#[CoversClass(import_lesson::class)]
-#[CoversClass(get_audio::class)]
-#[CoversClass(assess_speech::class)]
-#[CoversClass(generate_lesson::class)]
 final class services_test extends \advanced_testcase {
     /** @var array */
     protected $u = [];

@@ -19,6 +19,7 @@ namespace mod_ailanguageteacher;
 use mod_ailanguageteacher\local\voices;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(voices::class)]
 /**
  * Tests for phrase voices that match who says each phrase.
  *
@@ -28,7 +29,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\voices
  */
-#[CoversClass(voices::class)]
 final class voices_test extends \advanced_testcase {
     /** @var string[] Catalogue voice names. */
     protected const NAMES = ['es-ES-Chirp3-HD-Kore', 'es-ES-Chirp3-HD-Charon', 'es-ES-Chirp3-HD-Leda', 'es-ES-Chirp3-HD-Puck'];

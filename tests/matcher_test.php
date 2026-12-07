@@ -19,6 +19,7 @@ namespace mod_ailanguageteacher;
 use mod_ailanguageteacher\local\speech\matcher;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(matcher::class)]
 /**
  * Tests for the speech transcript matcher.
  *
@@ -28,7 +29,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\speech\matcher
  */
-#[CoversClass(matcher::class)]
 final class matcher_test extends \basic_testcase {
     /**
      * Identical text scores 100, ignoring case and punctuation.

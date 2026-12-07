@@ -20,6 +20,7 @@ use mod_ailanguageteacher\local\learning;
 use mod_ailanguageteacher\local\manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(learning::class)]
 /**
  * Tests for the learning journey: Study, Practice mastery and Test marking.
  *
@@ -29,7 +30,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\learning
  */
-#[CoversClass(learning::class)]
 final class learning_test extends \advanced_testcase {
     /** @var \stdClass */
     protected $course;

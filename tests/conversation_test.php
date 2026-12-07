@@ -22,6 +22,7 @@ use mod_ailanguageteacher\local\manager;
 use mod_ailanguageteacher\local\speech\service;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(learning::class)]
 /**
  * Tests for 1.5.0: conversations, the given first line and stricter speech checks.
  *
@@ -31,7 +32,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\learning
  */
-#[CoversClass(learning::class)]
 final class conversation_test extends \advanced_testcase {
     /** @var \stdClass */
     protected $course;

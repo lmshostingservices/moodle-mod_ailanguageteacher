@@ -21,6 +21,7 @@
  * @copyright 2026 LMS Hosting Services
  * @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_ailanguageteacher\external;
 
 use core_external\external_function_parameters;

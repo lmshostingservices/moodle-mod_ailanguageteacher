@@ -30,6 +30,19 @@ import {loadStrings, fmt, el, render, renderAll, readable} from 'mod_ailanguaget
 /** @var {number} A label placed for the teacher to check (manager::GUESSED). */
 const GUESSED = 2;
 
+/**
+ * The placed value sent to the server: guessed, placed (1) or not placed (0).
+ *
+ * @param {number|boolean} placed The phrase's placed value.
+ * @returns {number}
+ */
+const placedValue = (placed) => {
+    if (placed === GUESSED) {
+        return GUESSED;
+    }
+    return placed ? 1 : 0;
+};
+
 const KEYS = ['saved', 'saving', 'unsaved', 'guessbanner', 'guessallok', 'guesspin',
     'clicktoplace', 'placingof', 'skip', 'stop', 'newphrase', 'limitreached',
     'emptyeditor', 'recording', 'recordstop', 'placeon', 'audiounavailable', 'confirmdeletephrase', 'deletephrase',
@@ -670,7 +683,8 @@ class Editor {
                                 checkbox.focus();
                             }
                         }
-                    });
+                        return;
+                    }).catch(Notification.exception);
                 });
                 return;
             }
@@ -942,7 +956,7 @@ class Editor {
             translation: p.translation || '', usagenote: p.usagenote || '', example: p.example || '',
             exampletrans: p.exampletrans || '', prompt: p.prompt || '', alternatives: p.alternatives || '',
             anchor: p.anchor || '', voicegender: p.voicegender || '', x: p.x, y: p.y,
-            placed: p.placed === GUESSED ? GUESSED : (p.placed ? 1 : 0), color: p.color,
+            placed: placedValue(p.placed), color: p.color,
             distractor: p.distractor ? 1 : 0}));
         this.dirty = false;
         this.saving = Promise.resolve(Ajax.call([{methodname: 'mod_ailanguageteacher_save_scene', args: {

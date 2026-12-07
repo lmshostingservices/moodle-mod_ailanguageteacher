@@ -20,6 +20,8 @@ use mod_ailanguageteacher\local\languages;
 use mod_ailanguageteacher\local\manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(manager::class)]
+#[CoversClass(languages::class)]
 /**
  * Tests for lesson content: scenes, phrases, pictures and recordings.
  *
@@ -30,8 +32,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers     \mod_ailanguageteacher\local\manager
  * @covers     \mod_ailanguageteacher\local\languages
  */
-#[CoversClass(manager::class)]
-#[CoversClass(languages::class)]
 final class manager_test extends \advanced_testcase {
     /**
      * File signatures.

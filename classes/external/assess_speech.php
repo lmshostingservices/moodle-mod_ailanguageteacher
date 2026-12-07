@@ -50,8 +50,12 @@ class assess_speech extends base {
                 []
             ),
             'selfcheck' => new external_value(PARAM_BOOL, 'Learner compared their own recording', VALUE_DEFAULT, false),
-            'confidence' => new external_value(PARAM_FLOAT, 'How sure the browser was of its first guess, 0-1, -1 unknown',
-                VALUE_DEFAULT, -1),
+            'confidence' => new external_value(
+                PARAM_FLOAT,
+                'How sure the browser was of its first guess, 0-1, -1 unknown',
+                VALUE_DEFAULT,
+                -1
+            ),
         ]);
     }
 

@@ -88,6 +88,7 @@ class audio {
      * @param stdClass $instance
      * @param stdClass $phrase
      * @param string $variant
+     * @param string $voice voice name, or '' for the service default
      * @return string
      */
     protected static function tts_filename(

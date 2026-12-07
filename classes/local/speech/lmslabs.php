@@ -170,6 +170,8 @@ class lmslabs implements service {
      * @param string $voice
      * @param string $speed
      * @param string $idemkey
+     * @param string|null $clipref the voice's place, for free remakes (sent with $maxcredits only)
+     * @param int|null $maxcredits the most the teacher confirmed: 0 or the price per voice
      * @return array
      */
     public function synthesise(

@@ -19,6 +19,7 @@ namespace mod_ailanguageteacher;
 use mod_ailanguageteacher\local\manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(manager::class)]
 /**
  * Labels placed for the teacher to check.
  *
@@ -28,7 +29,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_ailanguageteacher\local\manager
  */
-#[CoversClass(manager::class)]
 final class guess_test extends \advanced_testcase {
     /**
      * Unplaced labels are put on the picture as guesses: one person's phrases together, people spread out, placed

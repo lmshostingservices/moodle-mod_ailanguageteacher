@@ -2,6 +2,13 @@
 
 All notable changes to mod_ailanguageteacher are recorded here.
 
+## 1.6.1 - 2026-12-07
+
+### Fixed
+- Code-quality release: passes Moodle's plugin checks (coding style, documentation comments, stylesheet). No changes to features or settings.
+- The rebuilt JavaScript now matches its source exactly.
+- An automated upgrade test failed on MySQL and MariaDB because of how it read its results. Only the test changed.
+
 ## [v1.6.0] - 2026-11-26
 
 ### Added

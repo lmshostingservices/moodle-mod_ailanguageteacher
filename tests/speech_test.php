@@ -25,6 +25,9 @@ use mod_ailanguageteacher\local\speech\service;
 use mod_ailanguageteacher\local\speech\wav;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(audio::class)]
+#[CoversClass(wav::class)]
+#[CoversClass(lmslabs::class)]
 /**
  * Tests for the speech service layer: recording checks, the spoken-answer check and cached phrase audio.
  *
@@ -38,9 +41,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers     \mod_ailanguageteacher\local\speech\wav
  * @covers     \mod_ailanguageteacher\local\speech\lmslabs
  */
-#[CoversClass(audio::class)]
-#[CoversClass(wav::class)]
-#[CoversClass(lmslabs::class)]
 final class speech_test extends \advanced_testcase {
     /** @var object fake service */
     protected $fake;
@@ -150,6 +150,8 @@ final class speech_test extends \advanced_testcase {
              * @param string $voice
              * @param string $speed
              * @param string $idemkey
+             * @param string|null $clipref
+             * @param int|null $maxcredits
              * @return array
              */
             public function synthesise(

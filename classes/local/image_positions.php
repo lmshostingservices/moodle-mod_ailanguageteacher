@@ -8,11 +8,11 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace mod_ailanguageteacher\local;
 
@@ -81,9 +81,11 @@ final class image_positions {
             foreach ($group as $j => $phrase) {
                 $y = max(2, min(98, $point['y'] + ($j - (count($group) - 1) / 2) * 14));
                 // Preserve a teacher confirmation or edit made while the picture was being generated.
-                $DB->execute('UPDATE {ailanguageteacher_phrase} SET x = ?, y = ?, placed = ?
+                $DB->execute(
+                    'UPDATE {ailanguageteacher_phrase} SET x = ?, y = ?, placed = ?
                     WHERE id = ? AND sceneid = ? AND placed <> 1 AND anchor = ? AND distractor = 0',
-                    [$point['x'], $y, manager::GUESSED, $phrase->id, $scene->id, $anchor]);
+                    [$point['x'], $y, manager::GUESSED, $phrase->id, $scene->id, $anchor]
+                );
             }
         }
     }
